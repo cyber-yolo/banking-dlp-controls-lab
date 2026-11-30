@@ -28,3 +28,16 @@ git-ignored `evidence/` folder and are never committed.
 | TC-003c | [message-trace-20261024T2237Z.png](test-runs/TC-003c/message-trace-20261024T2237Z.png) | Message trace: TC-003c Delivered |
 
 TC-003b has no screenshot yet (Activity explorer capture pending).
+
+## Repository protection (issue #6)
+
+Exported from the GitHub REST API on 30 November 2026. JSON exports replace the
+settings screenshot: they show the same settings, need no redaction and can be
+diffed later.
+
+| File | Source | Shows |
+| --- | --- | --- |
+| [ruleset-protect-main.json](repo-settings/20261130/ruleset-protect-main.json) | `GET /repos/{owner}/{repo}/rulesets/{id}` | Ruleset `protect-main`: active on the default branch, no bypass actors |
+| [effective-rules-main.json](repo-settings/20261130/effective-rules-main.json) | `GET /repos/{owner}/{repo}/rules/branches/main` | Rules enforced on `main`: no deletion, no force push, pull request required, squash only |
+| [security-and-analysis.json](repo-settings/20261130/security-and-analysis.json) | `GET /repos/{owner}/{repo}` | Secret scanning and push protection enabled; merge methods |
+| [ci-checks-main-e6b2846.json](repo-settings/20261130/ci-checks-main-e6b2846.json) | `GET /repos/{owner}/{repo}/commits/{sha}/check-runs` | CI jobs `lint`, `test`, `secrets` (gitleaks) green on `main` |
