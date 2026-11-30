@@ -1,0 +1,23 @@
+{
+    "check_runs": [
+        {
+            "completed_at": "2026-11-22T19:43:04Z",
+            "conclusion": "success",
+            "name": "secrets",
+            "status": "completed"
+        },
+        {
+            "completed_at": "2026-11-22T19:43:14Z",
+            "conclusion": "success",
+            "name": "lint",
+            "status": "completed"
+        },
+        {
+            "completed_at": "2026-11-22T19:43:13Z",
+            "conclusion": "success",
+            "name": "test",
+            "status": "completed"
+        }
+    ],
+    "commit": "e6b2846"
+}
