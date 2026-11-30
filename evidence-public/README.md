@@ -38,6 +38,6 @@ diffed later.
 | File | Source | Shows |
 | --- | --- | --- |
 | [ruleset-protect-main.json](repo-settings/20261130/ruleset-protect-main.json) | `GET /repos/{owner}/{repo}/rulesets/{id}` | Ruleset `protect-main`: active on the default branch, no bypass actors |
-| [effective-rules-main.json](repo-settings/20261130/effective-rules-main.json) | `GET /repos/{owner}/{repo}/rules/branches/main` | Rules enforced on `main`: no deletion, no force push, pull request required, squash only |
+| [effective-rules-main.json](repo-settings/20261130/effective-rules-main.json) | `GET /repos/{owner}/{repo}/rules/branches/main` | Rules enforced on `main`: no deletion, no force push, pull request required, squash only, required checks `lint`, `test`, `secrets` (GitHub Actions) |
 | [security-and-analysis.json](repo-settings/20261130/security-and-analysis.json) | `GET /repos/{owner}/{repo}` | Secret scanning and push protection enabled; merge methods |
 | [ci-checks-main-e6b2846.json](repo-settings/20261130/ci-checks-main-e6b2846.json) | `GET /repos/{owner}/{repo}/commits/{sha}/check-runs` | CI jobs `lint`, `test`, `secrets` (gitleaks) green on `main` |
