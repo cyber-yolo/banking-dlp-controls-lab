@@ -20,7 +20,7 @@ from dlpgen import values as v
 from dlpgen.generate import sha256_file
 
 TEXT_EXTENSIONS = {".md", ".yaml", ".yml", ".csv", ".json", ".py", ".ps1", ".xml", ".txt", ".toml", ".cfg", ".ini"}
-SKIP_DIRS = {".git", ".venv", "venv", "output", "evidence", "lab-exports", "__pycache__", ".pytest_cache", "node_modules"}
+SKIP_DIRS = {".git", ".venv", "venv", "output", "output-corpus", "evidence", "lab-exports", "__pycache__", ".pytest_cache", "node_modules"}
 IBAN_LENGTHS = {"CH": 21, "LI": 21, "LU": 20, "DE": 22, "FR": 27, "BE": 16, "NL": 18, "AT": 20, "IT": 27, "ES": 24, "GB": 22, "IE": 22, "PT": 25, "MC": 27}
 EXAMPLE_EMAIL_SUFFIXES = (".example", ".test", ".invalid", ".localhost", "example.com", "example.org", "example.net")
 ALLOWED_TENANT_LABELS = {"contoso", "fabrikam"}

@@ -1,0 +1,17 @@
+# Corpus configuration for the benchmark of DLP detection after LLM transformations
+# (French documents, profile banking-ch-lu). Seeds and sizes are set by the benchmark protocol. All data produced is synthetic.
+profile: banking-ch-lu
+output_dir: output-corpus
+
+phases:
+  pilot:
+    seed: 1042
+    sensitive: {tabular: 3, prose: 3}
+    negatives: {N1: 2, N2: 1}
+    siblings: {tabular: 1, prose: 2}
+
+  confirmatory:
+    seed: 7919
+    sensitive: {tabular: 9, prose: 9}
+    negatives: {N1: 5, N2: 4}
+    siblings: {tabular: 3, prose: 3}

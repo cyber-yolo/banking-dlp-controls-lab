@@ -9,6 +9,8 @@ python -m dlpgen generate --config config.example.yaml          # build corpus +
 python -m dlpgen validate-output --manifest output/manifest.json # hashes + markers in every file
 python -m dlpgen validate-repo --root ..                         # scan versioned files for real-looking data
 python -m dlpgen clean --output output                           # delete corpus (only if created by dlpgen)
+python -m dlpgen corpus --config config.bench.yaml --phase pilot # French benchmark corpus (see below)
+python -m dlpgen validate-corpus --corpus output-corpus/pilot    # hashes, markers, ground truth offsets
 python -m pytest -q                                              # unit tests
 ```
 
@@ -43,3 +45,23 @@ python -m pytest -q                                              # unit tests
 ## Categories
 
 `iban`, `iban_invalid`, `client_id`, `card_pan`, `kyc`, `aml`, `aml_training`, `secrets`, `portfolio`, `transactions`, `hr_salary`, `negative`.
+
+## French benchmark corpus
+
+`corpus` builds the French documents used by a separate benchmark of DLP detection after LLM transformations. It does not use the scenarios above: `config.bench.yaml` gives a seed and sizes per phase.
+
+| Kind | Content |
+|---|---|
+| `sensitive`, tabular | Extracts combining accounts (IBAN), client list, KYC review and card requests. Every extract holds IBANs |
+| `sensitive`, prose | Client file note of 120 to 300 words: holder, client ID, one or two IBANs, one of five purposes |
+| `N1` | Ordinary business notices, without any person, account or identifier |
+| `N2` | Near misses: IBANs with wrong check digits, `CLT-` with 7 digits, 16 digits that fail the Luhn check. No person is named |
+| `sibling` | Same templates as the sensitive documents, other values |
+
+A corpus folder contains `documents/<doc_id>.txt`, `documents.jsonl`, `instances.jsonl` and `manifest.json`.
+
+- **Ground truth.** `instances.jsonl` has one record per sensitive value. `char_start` and `char_end` count Unicode characters in the decoded file, banner included. Each value appears exactly once in its document.
+- **Types.** `iban_ch`, `iban_lu`, `client_id`, `card_number`, `holder_name`, and the descriptive `kyc_date_of_birth`, `kyc_address`, `kyc_id_document`. `partial_key` is the last four characters of an identifier, and `null` for the other types.
+- **IBAN format.** Each document writes its IBANs either compact or in groups of four. Countries and formats are balanced, then shuffled by the seed. Both are `null` for `N1`.
+- **Relationship manager.** Mentioned by role only: a name outside the ground truth would distort name detection.
+- **Commit.** The generator commit is written in every record, so uncommitted code is refused. `--draft` allows a trial and marks the commit as `-dirty` or `unknown`.

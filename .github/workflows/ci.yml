@@ -46,6 +46,10 @@ jobs:
         run: |
           python -m dlpgen generate --config config.example.yaml
           python -m dlpgen validate-output --manifest output/manifest.json
+      - name: Generate and validate the French pilot corpus (not committed)
+        run: |
+          python -m dlpgen corpus --config config.bench.yaml --phase pilot
+          python -m dlpgen validate-corpus --corpus output-corpus/pilot
       - name: Repository data validator
         run: python -m dlpgen validate-repo --root ..
 

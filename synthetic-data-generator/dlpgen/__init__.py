@@ -4,4 +4,4 @@ Every value produced by this package is fictitious by construction and every fil
 carries the markers SYNTHETIC TEST DATA, NOT A REAL CUSTOMER, FOR DLP TESTING ONLY.
 """
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
