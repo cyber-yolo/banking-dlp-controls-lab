@@ -119,6 +119,14 @@ def sample_test_pan(rng: random.Random) -> str:
     return rng.choice(sorted(ALL_TEST_PANS))
 
 
+def invalid_pan(rng: random.Random) -> str:
+    """16 digits that fail the Luhn check (false-positive tests)."""
+    while True:
+        number = "4" + "".join(rng.choice(string.digits) for _ in range(15))
+        if not luhn_is_valid(number):
+            return number
+
+
 def sample_test_bic(rng: random.Random, country: str) -> str:
     return f"SYN{rng.choice(string.ascii_uppercase)}{country}Z0XXX"
 

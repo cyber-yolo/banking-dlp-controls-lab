@@ -1,5 +1,6 @@
 # Generated synthetic corpus (rebuild with dlpgen, never commit)
 synthetic-data-generator/output/
+synthetic-data-generator/output-corpus/
 output/
 
 # Lab evidence and exports (may contain tenant identifiers)
